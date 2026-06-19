@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎂 Happy Birthday Minh Béo 🎂</title>
+  <!-- Google Fonts for cute, rounded typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SAKURA BRANCH BACKGROUND DECORATIONS -->
+  <div class="sakura-branch top-left">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 0,0 C 50,20 100,20 150,50 C 120,60 90,65 60,60 M 80,30 C 110,15 140,10 160,20 M 110,40 C 130,55 150,70 170,65" stroke="#795548" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="60" cy="30" r="10" fill="#FF8A80" opacity="0.9"/>
+      <circle cx="60" cy="30" r="7" fill="#FFD54F" opacity="0.8"/>
+      <circle cx="100" cy="35" r="12" fill="#FF8A80" opacity="0.9"/>
+      <circle cx="100" cy="35" r="8" fill="#F8BBD0" opacity="0.9"/>
+      <circle cx="140" cy="45" r="9" fill="#FF8A80" opacity="0.9"/>
+      <circle cx="150" cy="18" r="11" fill="#F8BBD0" opacity="0.9"/>
+      <circle cx="120" cy="12" r="8" fill="#FF8A80" opacity="0.9"/>
+      <circle cx="160" cy="60" r="10" fill="#FF8A80" opacity="0.9"/>
+      <circle cx="160" cy="60" r="6" fill="#F8BBD0" opacity="0.9"/>
+      <circle cx="170" cy="65" r="7" fill="#FF8A80" opacity="0.9"/>
+      <circle cx="80" cy="55" r="9" fill="#F8BBD0" opacity="0.9"/>
+      <circle cx="30" cy="15" r="11" fill="#FF8A80" opacity="0.9"/>
+    </svg>
+  </div>
+  <div class="sakura-branch top-right">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 0,0 C 50,20 100,20 150,50 C 120,60 90,65 60,60 M 80,30 C 110,15 140,10 160,20 M 110,40 C 130,55 150,70 170,65" stroke="#795548" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="60" cy="30" r="10" fill="#FF8A80" opacity="0.9"/>
+      <circle cx="60" cy="30" r="7" fill="#FFD54F" opacity="0.8"/>
+      <circle cx="100" cy="35" r="12" fill="#FF8A80" opacity="0.9"/>
+      <circle cx="100" cy="35" r="8" fill="#F8BBD0" opacity="0.9"/>
+      <circle cx="140" cy="45" r="9" fill="#FF8A80" opacity="0.9"/>
+      <circle cx="150" cy="18" r="11" fill="#F8BBD0" opacity="0.9"/>
+      <circle cx="120" cy="12" r="8" fill="#FF8A80" opacity="0.9"/>
+      <circle cx="160" cy="60" r="10" fill="#FF8A80" opacity="0.9"/>
+      <circle cx="160" cy="60" r="6" fill="#F8BBD0" opacity="0.9"/>
+      <circle cx="170" cy="65" r="7" fill="#FF8A80" opacity="0.9"/>
+      <circle cx="80" cy="55" r="9" fill="#F8BBD0" opacity="0.9"/>
+      <circle cx="30" cy="15" r="11" fill="#FF8A80" opacity="0.9"/>
+    </svg>
+  </div>
+
+  <!-- INTRO SCENE: FIRST DATE IN BAR -->
+  <div id="introScene" class="intro-scene">
+    <div class="intro-scene-content glass-card">
+      <div class="intro-chibi-wrapper">
+        <img src="assets/first_date_bar.png" alt="Buổi hẹn đầu tiên ở quán rượu" class="intro-chibi-img">
+      </div>
+      <h2 class="font-pacifico intro-scene-title">Nơi Mọi Thứ Bắt Đầu... 🍻❤️</h2>
+      <div class="intro-scene-text">
+        <p>Chúng mình đã cùng nhau đi qua rất nhiều khó khăn, thử thách...</p>
+        <p>Nhưng từng khoảnh khắc trôi qua, từ buổi hẹn gặp đầu tiên ấm áp của hai đứa tại quán rượu nhỏ này, em lại càng thêm trân trọng anh.</p>
+        <p class="sweet-highlight">Em rất tự hào về anh! Cảm ơn anh vì đã luôn cố gắng vì hai đứa. Mong rằng anh cũng sẽ tự hào về em, chúng mình cùng nhau cố gắng nhiều hơn nữa nha! 💕</p>
+      </div>
+      <button id="introNextBtn" class="btn btn-primary btn-pulse">Nhận món quà sinh nhật của em 🎁</button>
+    </div>
+  </div>
+
+  <!-- Hidden YouTube Player Container -->
+  <div id="ytPlayerContainer" style="position: absolute; top: -9999px; left: -9999px; width: 1px; height: 1px; overflow: hidden; pointer-events: none;">
+    <div id="ytPlayer"></div>
+  </div>
+
+  <!-- Floating Canvas for background hearts & clicks -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Audio Controls -->
+  <div id="soundControl" class="sound-control hidden">
+    <button id="soundToggle" aria-label="Toggle Sound">
+      <span class="icon">🎵</span>
+      <span class="text">Bật Nhạc</span>
+    </button>
+  </div>
+
+  <!-- LANDING PAGE: ENVELOPE OPENING -->
+  <div id="landingPage" class="landing-page">
+    <div class="landing-content">
+      <div class="envelope-wrapper">
+        <div class="envelope" id="envelope">
+          <div class="flap"></div>
+          <div class="pocket"></div>
+          <div class="letter">
+            <div class="letter-text">
+              <h3>Gửi Ông Già ❤️</h3>
+              <p>Hôm nay là một ngày cực kỳ đặc biệt...</p>
+              <p style="font-size:0.75rem; color:var(--hot-pink); margin-top:5px; font-weight:600;">Em rất tự hào về anh! 💕</p>
+            </div>
+          </div>
+          <div class="hearts">
+            <div class="heart a1"></div>
+            <div class="heart a2"></div>
+            <div class="heart a3"></div>
+          </div>
+        </div>
+      </div>
+      <h2 class="landing-msg">Ông già ơi, em có một món quà nho nhỏ dành cho anh ❤️</h2>
+      <button id="openBtn" class="btn btn-primary btn-pulse">Nhấn để mở quà 🎁</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER (Initially Hidden) -->
+  <main id="mainApp" class="main-app hidden">
+    
+    <!-- Intro Banner -->
+    <section class="section banner-section">
+      <div class="glass-card banner-card">
+        <h1 class="sparkle-title">HAPPY BIRTHDAY MINH BÉO! 🎂❤️</h1>
+        <p class="intro-p">Cảm ơn anh đã xuất hiện trong cuộc đời em. Em rất tự hào về anh, mong anh cũng sẽ tự hào về em, chúng mình cùng nhau cố gắng nhé! Hôm nay anh không cần làm gì cả, chỉ cần tận hưởng ngày sinh nhật của mình thôi. 😘</p>
+        <div class="cute-scroll-down">
+          <span>Kéo xuống dưới để chơi game nha</span>
+          <span class="arrow">↓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI GAME #1: CATCH MY HEART -->
+    <section id="game1Section" class="section">
+      <div class="glass-card game-card">
+        <div class="badge">Trò Chơi 1</div>
+        <h2>Catch My Heart ❤️</h2>
+        <p>Bắt lấy 10 trái tim bay lượn để mở khóa phần tiếp theo nha ông già!</p>
+        <div class="score-board">
+          Đã bắt: <span id="heartCount">0</span> / 10
+        </div>
+        <div id="game1Area" class="game-area">
+          <div class="game-instruction">Chạm vào các trái tim bay để thu hoạch tình yêu!</div>
+          <!-- Flying hearts will be spawned here via JS -->
+        </div>
+        <div id="game1CompleteMsg" class="complete-msg hidden">
+          <h3>🎉 Hoàn thành xuất sắc!</h3>
+          <p>Món quà tiếp theo đã xuất hiện bên dưới 👇</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SECTION: THINGS I LOVE ABOUT YOU (Locked until Game 1 is done) -->
+    <section id="thingsILoveSection" class="section locked">
+      <div class="lock-overlay">
+        <div class="lock-box">
+          <span class="lock-icon">🔒</span>
+          <p>Hãy hoàn thành trò chơi phía trên để mở khóa mục này</p>
+        </div>
+      </div>
+      <div class="glass-card">
+        <h2>Những điều em thích ở anh 💗</h2>
+        <p class="subtitle">Click vào từng thẻ để xem bí mật ngọt ngào nha...</p>
+        <div class="cards-grid">
+          <!-- Card 1 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="card-emoji font-pacifico">01</span>
+                <h3>Luôn quan tâm</h3>
+              </div>
+              <div class="flip-card-back">
+                <p>Anh luôn để ý từng chút một, chăm sóc em từ những điều nhỏ nhặt nhất. Cảm giác được chiều chuộng thật là thích! 🥰</p>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="card-emoji font-pacifico">02</span>
+                <h3>Hay chiều em</h3>
+              </div>
+              <div class="flip-card-back">
+                <p>Dù em có bướng bỉnh hay mè nheo, anh vẫn kiên nhẫn dỗ dành và chiều theo mọi sở thích của em. Thương anh nhất! 🥺</p>
+              </div>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="card-emoji font-pacifico">03</span>
+                <h3>Đáng yêu</h3>
+              </div>
+              <div class="flip-card-back">
+                <p>Dù thi thoảng hơi cằn nhằn như "ông già", nhưng lúc cười hay làm nũng trông anh cực kỳ đáng yêu và cưng xỉu luôn! 🐻</p>
+              </div>
+            </div>
+          </div>
+          <!-- Card 4 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="card-emoji font-pacifico">04</span>
+                <h3>Đồng hành</h3>
+              </div>
+              <div class="flip-card-back">
+                <p>Là người mà em muốn cùng đi qua hết những giông bão, chia sẻ mọi niềm vui và đi cùng nhau thật lâu, thật xa. 🌸</p>
+              </div>
+            </div>
+          </div>
+          <!-- Card 5 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="card-emoji font-pacifico">05</span>
+                <h3>Đẹp trai</h3>
+              </div>
+              <div class="flip-card-back">
+                <p>Minh béo của em lúc nào cũng đẹp trai nhất trần đời! Nhất là lúc cười híp mắt làm em tim đập thình thịch luôn đó! 💘</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPINNING WHEEL: 100 REASONS WHY I LOVE YOU (Locked) -->
+    <section id="wheelSection" class="section locked">
+      <div class="lock-overlay">
+        <div class="lock-box">
+          <span class="lock-icon">🔒</span>
+          <p>Nội dung đang bị khóa</p>
+        </div>
+      </div>
+      <div class="glass-card wheel-card">
+        <h2>Vòng Quay Tình Yêu 🎡</h2>
+        <p class="subtitle">Bấm nút để quay xem hôm nay vũ trụ gửi lý do yêu thương nào đến anh nhé!</p>
+        
+        <div class="wheel-wrapper">
+          <div class="wheel-pointer">👇</div>
+          <div id="wheel" class="wheel">
+            <!-- Segments filled by JS -->
+          </div>
+        </div>
+        
+        <button id="spinBtn" class="btn btn-primary">Quay Ngay! 🚀</button>
+        
+        <div id="spinResult" class="spin-result hidden">
+          <div class="reason-bubble">
+            <p id="reasonText">Vì anh là anh ❤️</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI GAME #2: TREASURE HUNT FOR BIRTHDAY BOY (Locked) -->
+    <section id="game2Section" class="section locked">
+      <div class="lock-overlay">
+        <div class="lock-box">
+          <span class="lock-icon">🔒</span>
+          <p>Nội dung đang bị khóa</p>
+        </div>
+      </div>
+      <div class="glass-card hunt-card">
+        <div class="badge">Trò Chơi 2</div>
+        <h2>Săn Tìm Kho Báu Lịch Trình 🗺️</h2>
+        <p class="hunt-intro">Để nhận lịch trình bí mật ngày hôm nay (20/06), ông già phải vượt qua 3 thử thách siêu cấp đáng yêu này!</p>
+        
+        <!-- Challenge Tabs Indicator -->
+        <div class="tabs-indicator">
+          <div class="tab-dot active" data-step="1">1</div>
+          <div class="tab-line"></div>
+          <div class="tab-dot" data-step="2">2</div>
+          <div class="tab-line"></div>
+          <div class="tab-dot" data-step="3">3</div>
+        </div>
+
+        <div class="challenges-container">
+          
+          <!-- Challenge 1: Drag Cake to Table -->
+          <div class="challenge-step active" id="step1">
+            <h3>Thử thách 1: Bữa Tiệc Sinh Nhật 🎂</h3>
+            <p class="challenge-desc">Kéo chiếc bánh kem thơm ngon đặt lên chiếc bàn tiệc lãng mạn nhé!</p>
+            <div class="drag-zone">
+              <div class="draggable-wrapper">
+                <div id="dragCake" class="draggable-item" draggable="true">🎂</div>
+              </div>
+              <div id="dropTable" class="drop-zone-item">
+                <div class="drop-target-area">
+                  <span class="table-emoji">🍽️</span>
+                  <p class="drop-label">Đặt bánh ở đây</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Challenge 2: Broken Heart Puzzle -->
+          <div class="challenge-step" id="step2">
+            <h3>Thử thách 2: Ghép Mảnh Yêu Thương 🧩</h3>
+            <p class="challenge-desc">Kéo mảnh ghép trái tim còn thiếu về đúng vị trí để hoàn thành bức tranh tình yêu!</p>
+            <div class="drag-zone">
+              <div class="draggable-wrapper">
+                <div id="dragHeartPiece" class="draggable-item" draggable="true">💖</div>
+              </div>
+              <div id="dropHeartTarget" class="drop-zone-item">
+                <div class="broken-heart-container">
+                  <div class="heart-left">💔</div>
+                  <div class="heart-right-placeholder">
+                    <p class="drop-label">Thả tim vào</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Challenge 3: Photo Sorting -->
+          <div class="challenge-step" id="step3">
+            <h3>Thử thách 3: Dòng Thời Gian Kỷ Niệm 📸</h3>
+            <p class="challenge-desc">Hãy sắp xếp 3 bức ảnh sau theo đúng trình tự thời gian từ trái sang phải:</p>
+            <p class="hint-text">(1) Lần đầu gặp gỡ → (2) Kỷ niệm đáng yêu → (3) Sinh nhật hôm nay</p>
+            
+            <div class="photo-sort-area">
+              <div class="photo-slots-container">
+                <div class="photo-slot" data-order="1"><span class="slot-num">1</span></div>
+                <div class="photo-slot" data-order="2"><span class="slot-num">2</span></div>
+                <div class="photo-slot" data-order="3"><span class="slot-num">3</span></div>
+              </div>
+              <div class="photo-items-container" id="photoItems">
+                <!-- Sorted cards injected via JS with generated image urls -->
+              </div>
+            </div>
+            <button id="verifySortBtn" class="btn btn-secondary">Xác nhận thứ tự 🔍</button>
+          </div>
+
+        </div>
+
+        <div id="chestReveal" class="chest-reveal-container hidden">
+          <div class="chest-wrapper">
+            <div id="treasureChest" class="treasure-chest">🧳</div>
+          </div>
+          <button id="openChestBtn" class="btn btn-primary btn-pulse">Mở Bí Mật Lịch Trình 🗝️</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TIMELINE SECTION (Revealed after Game 2 complete) -->
+    <section id="timelineSection" class="section locked hidden-timeline">
+      <div class="glass-card timeline-card">
+        <h2>📅 Lịch Trình Sinh Nhật Minh Béo - 20/06</h2>
+        <p class="subtitle">Lịch trình bí mật chữa lành dành riêng cho chàng yêu</p>
+        
+        <div class="timeline-container">
+          <!-- Timeline curved vertical path SVG -->
+          <div class="timeline-line"></div>
+          
+          <!-- Timeline item 1 -->
+          <div class="timeline-item">
+            <div class="timeline-badge">🎉</div>
+            <div class="timeline-content glass-card">
+              <div class="timeline-header">
+                <span class="time">⏰ 16:00 - 17:00</span>
+                <span class="expand-icon">▼</span>
+              </div>
+              <div class="timeline-body">
+                <h3>Hoạt động mở đầu (Chọn 1 trong 4 option)</h3>
+                <p class="loc">📍 Op 1: Cà phê tô tượng | Op 2: Photobooth | Op 3: Công viên Thống Nhất | Op 4: Karaoke</p>
+                <div class="girlfriend-note">
+                  <span class="heart-icon font-pacifico">💌</span>
+                  <p>Nên ưu tiên Op 1 hoặc Op 3 vì không gian hồ Hoàng Cầu/Công viên Thống Nhất buổi chiều lộng gió rất hợp gu nhẹ nhàng healing anh nha.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline item 2 -->
+          <div class="timeline-item">
+            <div class="timeline-badge">🚶‍♂️</div>
+            <div class="timeline-content glass-card">
+              <div class="timeline-header">
+                <span class="time">⏰ 17:00 - 17:15</span>
+                <span class="expand-icon">▼</span>
+              </div>
+              <div class="timeline-body">
+                <h3>Di chuyển đến quán ăn</h3>
+                <p class="loc">📍 Đường phố Hà Nội thong thả</p>
+                <div class="girlfriend-note">
+                  <span class="heart-icon font-pacifico">💌</span>
+                  <p>Khoảng cách ngắn nên đi lại rất thong thả, anh cứ từ từ lái xe ngắm cảnh chiều cùng em nhé.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline item 3 -->
+          <div class="timeline-item">
+            <div class="timeline-badge">🍣</div>
+            <div class="timeline-content glass-card">
+              <div class="timeline-header">
+                <span class="time">⏰ 17:15 - 18:25</span>
+                <span class="expand-icon">▼</span>
+              </div>
+              <div class="timeline-body">
+                <h3>Ăn tối đồ Nhật</h3>
+                <p class="loc">📍 Tiệm Cơm Tròn (Tầng 2 Số 18 Ngõ 34 Hoàng Cầu Đống Đa)</p>
+                <div class="girlfriend-note">
+                  <span class="heart-icon font-pacifico">💌</span>
+                  <p>Quán ăn Nhật nhỏ xinh ấm cúng đúng gu bạn cần. Em đã đặt bàn trước từ 17h15 rồi nên cứ an tâm thưởng thức các món ăn ngon lành nhé!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline item 4 -->
+          <div class="timeline-item">
+            <div class="timeline-badge">🏍️</div>
+            <div class="timeline-content glass-card">
+              <div class="timeline-header">
+                <span class="time">⏰ 18:25 - 18:45</span>
+                <span class="expand-icon">▼</span>
+              </div>
+              <div class="timeline-body">
+                <h3>Di chuyển sang rạp phim</h3>
+                <p class="loc">📍 Từ Hoàng Cầu sang Vincom Metropolis Liễu Giai</p>
+                <div class="girlfriend-note">
+                  <span class="heart-icon font-pacifico">💌</span>
+                  <p>Đi sớm một chút để gửi xe dưới hầm Vincom và thong thả lên rạp tầng 6 đổi vé cứng nha chàng yêu.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline item 5 -->
+          <div class="timeline-item">
+            <div class="timeline-badge">🎬</div>
+            <div class="timeline-content glass-card">
+              <div class="timeline-header">
+                <span class="time">⏰ 18:50 - 20:37</span>
+                <span class="expand-icon">▼</span>
+              </div>
+              <div class="timeline-body">
+                <h3>Xem phim "Your Name"</h3>
+                <p class="loc">📍 CGV Vincom Metropolis Liễu Giai (P6 Ghế E09 E10)</p>
+                <div class="girlfriend-note">
+                  <span class="heart-icon font-pacifico">💌</span>
+                  <p>Thời gian phim chạy là 1h47p. Bộ phim anime lãng mạn yêu thích của tụi mình. Chỉ cần quét mã QR ở lối vào soát vé thôi nè!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline item 6 -->
+          <div class="timeline-item">
+            <div class="timeline-badge">🏪</div>
+            <div class="timeline-content glass-card">
+              <div class="timeline-header">
+                <span class="time">⏰ 20:37 - 20:50</span>
+                <span class="expand-icon">▼</span>
+              </div>
+              <div class="timeline-body">
+                <h3>Di chuyển về Homestay</h3>
+                <p class="loc">📍 Đi từ Metropolis sang ngõ 535 Kim Mã</p>
+                <div class="girlfriend-note">
+                  <span class="heart-icon font-pacifico">💌</span>
+                  <p>Ghé qua cửa hàng tiện lợi mua sẵn chút snack và nước ngọt trước khi lên phòng để tối nhâm nhi nhé!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline item 7 -->
+          <div class="timeline-item">
+            <div class="timeline-badge">🏡</div>
+            <div class="timeline-content glass-card">
+              <div class="timeline-header">
+                <span class="time">⏰ 20:50 - 10:00 (Hôm sau)</span>
+                <span class="expand-icon">▼</span>
+              </div>
+              <div class="timeline-body">
+                <h3>Check-in & Nghỉ ngơi lofi chill</h3>
+                <p class="loc">📍 Lux Homestay (Phòng 1001 Tầng 10 Số 15 ngõ 535 Kim Mã)</p>
+                <p class="wifi">📶 Wifi: <strong>xuanhoa15</strong></p>
+                <div class="girlfriend-note">
+                  <span class="heart-icon font-pacifico">💌</span>
+                  <p>Đến nơi lấy thẻ phòng từ bảo vệ. Nhớ nhắn tin báo cohost Ngân lúc nhận phòng và trả phòng (trước 10h sáng 21/6). Mình cùng bật nhạc lofi và trò chuyện đêm muộn cực healing nha ông già.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMORY GALLERY SECTION (Locked) -->
+    <section id="gallerySection" class="section locked">
+      <div class="lock-overlay">
+        <div class="lock-box">
+          <span class="lock-icon">🔒</span>
+          <p>Nội dung đang bị khóa</p>
+        </div>
+      </div>
+      <div class="glass-card gallery-card">
+        <h2>Khoảnh khắc em thích nhất ❤️</h2>
+        <p class="subtitle">Những bức ảnh nhỏ lưu trữ ký ức to bự của đôi mình</p>
+        
+        <div class="gallery-grid">
+          <!-- Polaroid Photo 1 -->
+          <div class="polaroid-photo" id="polaroid1">
+            <div class="photo-img-wrapper">
+              <img id="galImg1" src="" alt="Lần đầu gặp gỡ">
+            </div>
+            <div class="polaroid-caption">Lần đầu gặp gỡ 🌸</div>
+            <div class="reaction-badge">💖 <span class="react-count">0</span></div>
+          </div>
+          <!-- Polaroid Photo 2 -->
+          <div class="polaroid-photo" id="polaroid2">
+            <div class="photo-img-wrapper">
+              <img id="galImg2" src="" alt="Kỷ niệm đáng yêu">
+            </div>
+            <div class="polaroid-caption">Kỷ niệm đáng yêu 🥤</div>
+            <div class="reaction-badge">💖 <span class="react-count">0</span></div>
+          </div>
+          <!-- Polaroid Photo 3 -->
+          <div class="polaroid-photo" id="polaroid3">
+            <div class="photo-img-wrapper">
+              <img id="galImg3" src="" alt="Sinh nhật ấm áp">
+            </div>
+            <div class="polaroid-caption">Sinh nhật hôm nay 🎂</div>
+            <div class="reaction-badge">💖 <span class="react-count">0</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOVE METER SECTION (Locked) -->
+    <section id="loveMeterSection" class="section locked">
+      <div class="lock-overlay">
+        <div class="lock-box">
+          <span class="lock-icon">🔒</span>
+          <p>Nội dung đang bị khóa</p>
+        </div>
+      </div>
+      <div class="glass-card meter-card">
+        <h2>Đo Lường Tình Yêu 💖</h2>
+        <p class="subtitle">Thử xem tình cảm của Minh Béo dành cho em nhiều thế nào nha</p>
+        <div class="meter-box">
+          <div class="question">Minh Béo yêu em bao nhiêu?</div>
+          <div class="meter-bar-container">
+            <div id="meterBar" class="meter-bar"></div>
+            <div id="meterVal" class="meter-val">0%</div>
+          </div>
+          <button id="measureBtn" class="btn btn-primary btn-pulse">Click để đo tình yêu! 💓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL PAGE (Locked) -->
+    <section id="finalSection" class="section final-section locked">
+      <div class="lock-overlay">
+        <div class="lock-box">
+          <span class="lock-icon">🔒</span>
+          <p>Hoàn thành tất cả trò chơi để nhận món quà cuối</p>
+        </div>
+      </div>
+      
+      <div class="glass-card final-card">
+        <div class="final-starry-bg"></div>
+        <h2 class="happy-bday-txt">Chúc mừng sinh nhật ông già ❤️</h2>
+        
+        <div class="final-letter">
+          <p>Cảm ơn anh vì đã đến bên em.</p>
+          <p>Mong rằng tuổi mới của chàng yêu sẽ thật nhiều niềm vui, thật nhiều may mắn, và em vẫn sẽ luôn được đồng hành cùng anh trên mọi nẻo đường.</p>
+          <p style="color:var(--primary-pink); font-weight:600; font-size:1.15rem; margin-top:15px;">Em rất tự hào về anh, và mong anh cũng sẽ tự hào về em. Chúng mình cùng nhau cố gắng nhé! ❤️</p>
+        </div>
+
+        <button id="kissBtn" class="btn btn-danger btn-large btn-glowing">
+          Nhận Nụ Hôn Sinh Nhật 💋
+        </button>
+
+        <div id="finalMessage" class="final-love-msg hidden">
+          <h1 class="bounce-text">I Love You Minh Béo ❤️</h1>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PET CHARACTERS (Cat & Dog) -->
+  <div class="pet-character cat-character" id="petCat">
+    <div class="bubble hidden">Meo meo~ ❤️</div>
+    <div class="floating-heart-above">💖</div>
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="pet-svg">
+      <path class="pet-tail cat-tail" d="M 30,75 C 15,70 10,55 15,45 C 20,35 30,40 25,50 C 22,58 25,65 35,70" stroke="#F4B400" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <ellipse cx="32" cy="88" rx="8" ry="5" fill="#F4B400"/>
+      <ellipse cx="68" cy="88" rx="8" ry="5" fill="#F4B400"/>
+      <ellipse cx="50" cy="74" rx="20" ry="18" fill="#F4B400"/>
+      <path d="M 40,68 Q 50,78 60,68 Q 50,83 40,68" fill="#FFF"/>
+      <g class="pet-head">
+        <path d="M 28,38 L 18,10 L 40,24 Z" fill="#F4B400" stroke="#F4B400" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 30,34 L 22,15 L 38,23 Z" fill="#FF8A80"/>
+        <path d="M 72,38 L 82,10 L 60,24 Z" fill="#F4B400" stroke="#F4B400" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 70,34 L 78,15 L 62,23 Z" fill="#FF8A80"/>
+        <path d="M 26,45 C 26,32 36,26 50,26 C 64,26 74,32 74,45 C 74,54 80,56 74,58 C 72,60 64,62 50,62 C 36,62 28,60 26,58 C 20,56 26,54 26,45 Z" fill="#F4B400"/>
+        <ellipse cx="35" cy="50" rx="5" ry="3.5" fill="#FF8A80" opacity="0.6"/>
+        <ellipse cx="65" cy="50" rx="5" ry="3.5" fill="#FF8A80" opacity="0.6"/>
+        <circle cx="40" cy="44" r="3.2" fill="#222"/>
+        <circle cx="60" cy="44" r="3.2" fill="#222"/>
+        <circle cx="39" cy="43" r="1" fill="#FFF"/>
+        <circle cx="59" cy="43" r="1" fill="#FFF"/>
+        <ellipse cx="50" cy="47" rx="2" ry="1.5" fill="#222"/>
+        <path d="M 46,50 Q 48,52 50,50 Q 52,52 54,50" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </g>
+      <ellipse class="paw-left" cx="42" cy="85" rx="6" ry="7" fill="#F4B400"/>
+      <ellipse class="paw-right" cx="58" cy="85" rx="6" ry="7" fill="#F4B400"/>
+      <ellipse class="paw-left" cx="42" cy="88" rx="5" ry="3" fill="#FFF"/>
+      <ellipse class="paw-right" cx="58" cy="88" rx="5" ry="3" fill="#FFF"/>
+    </svg>
+  </div>
+
+  <div class="pet-character dog-character" id="petDog">
+    <div class="bubble hidden">Gâu gâu~ ❤️</div>
+    <div class="floating-heart-above">💖</div>
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="pet-svg">
+      <path class="pet-tail dog-tail" d="M 62,76 Q 78,74 83,62 Q 78,55 73,65" stroke="#EEA53C" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <circle cx="83" cy="62" r="3.5" fill="#FFF"/>
+      <ellipse cx="32" cy="88" rx="8" ry="5" fill="#EEA53C"/>
+      <ellipse cx="68" cy="88" rx="8" ry="5" fill="#EEA53C"/>
+      <ellipse cx="50" cy="74" rx="20" ry="18" fill="#EEA53C"/>
+      <ellipse cx="50" cy="73" rx="11" ry="13" fill="#FFF"/>
+      <g class="pet-head">
+        <path class="dog-ear-left" d="M 28,32 C 12,32 10,57 18,67 C 24,57 26,42 28,32" fill="#EEA53C" stroke="#EEA53C" stroke-width="0.5" stroke-linejoin="round"/>
+        <path class="dog-ear-right" d="M 72,32 C 88,32 90,57 82,67 C 76,57 74,42 72,32" fill="#EEA53C" stroke="#EEA53C" stroke-width="0.5" stroke-linejoin="round"/>
+        <ellipse cx="50" cy="45" rx="24" ry="20" fill="#EEA53C"/>
+        <path d="M 40,48 C 40,36 44,30 50,30 C 56,30 60,36 60,48 C 60,57 56,62 50,62 C 44,62 40,57 40,48 Z" fill="#FFF"/>
+        <ellipse cx="33" cy="50" rx="5" ry="3.5" fill="#FF8A80" opacity="0.6"/>
+        <ellipse cx="67" cy="50" rx="5" ry="3.5" fill="#FF8A80" opacity="0.6"/>
+        <circle cx="39" cy="43" r="3.2" fill="#222"/>
+        <circle cx="61" cy="43" r="3.2" fill="#222"/>
+        <circle cx="38" cy="42" r="1" fill="#FFF"/>
+        <circle cx="60" cy="42" r="1" fill="#FFF"/>
+        <ellipse cx="50" cy="46" rx="3.5" ry="2.2" fill="#222"/>
+        <path d="M 46,50 C 48,52 52,52 54,50" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path class="dog-tongue" d="M 48,51 C 48,57 52,57 52,51 Z" fill="#FF5252" stroke="#222" stroke-width="1.2" stroke-linejoin="round"/>
+      </g>
+      <ellipse class="paw-left" cx="42" cy="85" rx="6" ry="7" fill="#EEA53C"/>
+      <ellipse class="paw-right" cx="58" cy="85" rx="6" ry="7" fill="#EEA53C"/>
+      <ellipse class="paw-left" cx="42" cy="88" rx="5" ry="3" fill="#FFF"/>
+      <ellipse class="paw-right" cx="58" cy="88" rx="5" ry="3" fill="#FFF"/>
+    </svg>
+  </div>
+
+  <!-- Script entry -->
+  <script src="app.js"></script>
+</body>
+</html>
